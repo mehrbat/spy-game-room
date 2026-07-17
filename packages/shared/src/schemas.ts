@@ -22,6 +22,7 @@ export const secretWordModeSchema = z.enum(['BUILT_IN', 'MANUAL']);
 export const playerRoleSchema = z.enum(['SPY', 'CIVILIAN']);
 export const connectionStatusSchema = z.enum([
   'CONNECTED',
+  'CONNECTING',
   'RECONNECTING',
   'OFFLINE',
 ]);

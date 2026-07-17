@@ -181,7 +181,7 @@ function RoomPage() {
   const [joinName, setJoinName] = useState('');
   const [error, setError] = useState<string>();
   const [connectionStatus, setConnectionStatus] =
-    useState<ConnectionStatus>('OFFLINE');
+    useState<ConnectionStatus>('CONNECTING');
   const [revealed, setRevealed] = useState(false);
   const [settingsDraft, setSettingsDraft] = useState<UpdateSettingsRequest>();
   const reconnectTimer = useRef<number | undefined>(undefined);
@@ -236,7 +236,7 @@ function RoomPage() {
     let cancelled = false;
 
     async function connect() {
-      setConnectionStatus(attempts === 0 ? 'RECONNECTING' : 'RECONNECTING');
+      setConnectionStatus(attempts === 0 ? 'CONNECTING' : 'RECONNECTING');
       try {
         const { token } = await api.createWebSocketToken(
           roomId,
@@ -658,9 +658,11 @@ function StatusBadge({ status }: { status: ConnectionStatus }) {
   const label =
     status === 'CONNECTED'
       ? 'Connected'
-      : status === 'RECONNECTING'
-        ? 'Reconnecting'
-        : 'Offline — use Refresh';
+      : status === 'CONNECTING'
+        ? 'Connecting'
+        : status === 'RECONNECTING'
+          ? 'Reconnecting'
+          : 'Offline — use Refresh';
   return (
     <span className={`status-badge status-badge--${status.toLowerCase()}`}>
       {label}

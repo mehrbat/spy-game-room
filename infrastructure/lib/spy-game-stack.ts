@@ -18,7 +18,10 @@ import { Construct } from 'constructs';
 export class SpyGameStack extends Stack {
   public constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
-    const sourceRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../apps/api/src');
+    const sourceRoot = path.join(
+      path.dirname(fileURLToPath(import.meta.url)),
+      '../../apps/api/src',
+    );
 
     const table = new dynamodb.Table(this, 'RoomsTable', {
       partitionKey: { name: 'PK', type: dynamodb.AttributeType.STRING },

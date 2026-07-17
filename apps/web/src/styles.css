@@ -146,6 +146,7 @@ select {
   color: #86efac;
 }
 
+.status-badge--connecting,
 .status-badge--reconnecting {
   background: rgba(250, 204, 21, 0.2);
   color: #fde68a;

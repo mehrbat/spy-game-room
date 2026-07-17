@@ -28,7 +28,7 @@ export async function handleApiRequest(
   service: SpyGameService = createService(),
 ): Promise<ApiResponse> {
   try {
-    const pathname = request.path.replace(/\/+$/, '') || '/';
+    const pathname = trimTrailingSlashes(request.path) || '/';
     const segments = pathname.split('/').filter(Boolean);
     const authHeader =
       request.headers.authorization ?? request.headers.Authorization;
@@ -201,4 +201,12 @@ function assertAuth(
     );
   }
   assertBearer(token);
+}
+
+function trimTrailingSlashes(path: string): string {
+  let end = path.length;
+  while (end > 1 && path[end - 1] === '/') {
+    end -= 1;
+  }
+  return path.slice(0, end);
 }
