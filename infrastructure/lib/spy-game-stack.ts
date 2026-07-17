@@ -1,8 +1,9 @@
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import {
-  Duration,
   CfnOutput,
+  CfnParameter,
+  Duration,
   RemovalPolicy,
   Stack,
   type StackProps,
@@ -21,6 +22,22 @@ export class SpyGameStack extends Stack {
     const sourceRoot = path.join(
       path.dirname(fileURLToPath(import.meta.url)),
       '../../apps/api/src',
+    );
+    const appBaseUrl = new CfnParameter(this, 'AppBaseUrl', {
+      type: 'String',
+      description:
+        'The public base URL for the web client, used when generating shareable room links.',
+    });
+    const websocketTokenSecret = new CfnParameter(
+      this,
+      'WebsocketTokenSecret',
+      {
+        type: 'String',
+        noEcho: true,
+        minLength: 32,
+        description:
+          'A long random secret used to sign short-lived WebSocket authentication tokens.',
+      },
     );
 
     const table = new dynamodb.Table(this, 'RoomsTable', {
@@ -44,11 +61,10 @@ export class SpyGameStack extends Stack {
         target: 'node20',
       },
       environment: {
-        APP_BASE_URL: process.env.APP_BASE_URL ?? 'https://example.com',
+        APP_BASE_URL: appBaseUrl.valueAsString,
         REPOSITORY_DRIVER: 'dynamodb',
         TABLE_NAME: table.tableName,
-        WEBSOCKET_TOKEN_SECRET:
-          process.env.WEBSOCKET_TOKEN_SECRET ?? 'replace-me-before-deploy',
+        WEBSOCKET_TOKEN_SECRET: websocketTokenSecret.valueAsString,
       },
     });
 
@@ -67,11 +83,10 @@ export class SpyGameStack extends Stack {
           target: 'node20',
         },
         environment: {
-          APP_BASE_URL: process.env.APP_BASE_URL ?? 'https://example.com',
+          APP_BASE_URL: appBaseUrl.valueAsString,
           REPOSITORY_DRIVER: 'dynamodb',
           TABLE_NAME: table.tableName,
-          WEBSOCKET_TOKEN_SECRET:
-            process.env.WEBSOCKET_TOKEN_SECRET ?? 'replace-me-before-deploy',
+          WEBSOCKET_TOKEN_SECRET: websocketTokenSecret.valueAsString,
         },
       },
     );
