@@ -1,0 +1,10 @@
+export const ROOM_ID_LENGTH = 8;
+export const PLAYER_ID_LENGTH = 12;
+export const CAPABILITY_TOKEN_BYTES = 32;
+export const EVENT_VERSION = 1;
+export const DEFAULT_MIN_PLAYERS = 3;
+export const DEFAULT_SPY_COUNT = 1;
+export const MAX_PLAYERS = 20;
+export const ROOM_INACTIVITY_TTL_HOURS = 24;
+export const ROOM_MAX_LIFETIME_HOURS = 24 * 7;
+export const WEBSOCKET_TOKEN_TTL_SECONDS = 60;

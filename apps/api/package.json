@@ -1,0 +1,21 @@
+{
+  "name": "@spy-game-room/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/handlers/http.js",
+  "types": "dist/handlers/http.d.ts",
+  "scripts": {
+    "dev": "tsx watch src/localServer.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "oxlint src"
+  },
+  "dependencies": {
+    "@aws-sdk/client-apigatewaymanagementapi": "3.1089.0",
+    "@aws-sdk/client-dynamodb": "3.1089.0",
+    "@aws-sdk/lib-dynamodb": "3.1089.0",
+    "@spy-game-room/shared": "file:../../packages/shared",
+    "ws": "8.21.1"
+  }
+}
