@@ -1,0 +1,17 @@
+services:
+  localstack:
+    image: localstack/localstack:3
+    container_name: spy-game-room-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: dynamodb
+      AWS_DEFAULT_REGION: ${AWS_REGION:-eu-west-2}
+      TABLE_NAME: ${TABLE_NAME:-spy-game-room}
+      PERSISTENCE: "1"
+    volumes:
+      - localstack-data:/var/lib/localstack
+      - ./localstack/init:/etc/localstack/init/ready.d
+
+volumes:
+  localstack-data:

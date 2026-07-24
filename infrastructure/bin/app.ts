@@ -7,6 +7,6 @@ new SpyGameStack(app, 'SpyGameStack', {
   env: {
     account: process.env.CDK_DEFAULT_ACCOUNT,
     region:
-      process.env.CDK_DEFAULT_REGION ?? process.env.AWS_REGION ?? 'eu-west-2',
+      process.env.CDK_DEFAULT_REGION ?? process.env.AWS_REGION ?? 'ap-southeast-2',
   },
 });
